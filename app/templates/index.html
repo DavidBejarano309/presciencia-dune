@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema de Presciencia — Dune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+
+  <!-- GRAIN OVERLAY -->
+  <div class="grain-overlay"></div>
+
+  <!-- SIDEBAR NAV -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-inner"></div>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">PRESCIENCIA</span>
+        <span class="logo-sub">Sistema Imperial · Dune</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">VISION GENERAL</div>
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">&#9670;</span>
+        <span>Estado del Imperio</span>
+      </a>
+      <a href="#" class="nav-item" data-section="casas">
+        <span class="nav-icon">&#9670;</span>
+        <span>Casas Nobiliarias</span>
+      </a>
+      <a href="#" class="nav-item" data-section="planetas">
+        <span class="nav-icon">&#9670;</span>
+        <span>Control Planetario</span>
+      </a>
+
+      <div class="nav-section-label">INTELIGENCIA</div>
+      <a href="#" class="nav-item" data-section="personajes">
+        <span class="nav-icon">&#9670;</span>
+        <span>Personajes</span>
+      </a>
+      <a href="#" class="nav-item" data-section="reportes">
+        <span class="nav-icon">&#9670;</span>
+        <span>Reportes de Inteligencia</span>
+      </a>
+      <a href="#" class="nav-item" data-section="predicciones">
+        <span class="nav-icon">&#9670;</span>
+        <span>Predicciones</span>
+      </a>
+
+      <div class="nav-section-label">OPERACIONES</div>
+      <a href="#" class="nav-item" data-section="acciones">
+        <span class="nav-icon">&#9670;</span>
+        <span>Registrar Accion</span>
+      </a>
+      <a href="#" class="nav-item" data-section="transferir">
+        <span class="nav-icon">&#9670;</span>
+        <span>Transferir Planeta</span>
+      </a>
+      <a href="#" class="nav-item" data-section="ejercito">
+        <span class="nav-icon">&#9670;</span>
+        <span>Ejercito y Produccion</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="connection-status" id="conn-status">
+        <span class="conn-dot"></span>
+        <span class="conn-text">CONECTADO</span>
+      </div>
+      <div class="footer-meta">Bases de Datos 2 · Universidad El Bosque</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="breadcrumb" id="breadcrumb">Estado del Imperio</div>
+        <div class="topbar-meta" id="topbar-meta">Informe de inteligencia global del Sistema de Presciencia</div>
+      </div>
+      <div class="topbar-right">
+        <div class="imperial-time" id="imperial-time">Cargando...</div>
+        <button class="refresh-btn" id="refresh-btn" title="Actualizar datos">&#8635;</button>
+      </div>
+    </header>
+
+    <!-- SECTIONS -->
+    <div class="sections-container">
+
+      <!-- ======================== DASHBOARD ======================== -->
+      <section class="section active" id="section-dashboard">
+        <div class="section-header">
+          <h1 class="section-title">Estado del Imperio Conocido</h1>
+          <p class="section-desc">Vision panoramica del Sistema de Presciencia. Datos en tiempo real de PostgreSQL y MongoDB.</p>
+        </div>
+
+        <!-- STATS GRID -->
+        <div class="stats-grid" id="dashboard-stats">
+          <div class="stat-card" data-key="casas_activas">
+            <div class="stat-label">Casas Activas</div>
+            <div class="stat-value loading">—</div>
+            <div class="stat-sub">PostgreSQL</div>
+          </div>
+          <div class="stat-card" data-key="personajes_vivos">
+            <div class="stat-label">Personajes Vivos</div>
+            <div class="stat-value loading">—</div>
+            <div class="stat-sub">PostgreSQL</div>
+          </div>
+          <div class="stat-card alert" data-key="predicciones_pendientes">
+            <div class="stat-label">Predicciones Pendientes</div>
+            <div class="stat-value loading">—</div>
+            <div class="stat-sub">Alertas activas</div>
+          </div>
+          <div class="stat-card" data-key="predicciones_cumplidas">
+            <div class="stat-label">Predicciones Cumplidas</div>
+            <div class="stat-value loading">—</div>
+            <div class="stat-sub">Historico</div>
+          </div>
+          <div class="stat-card" data-key="precision_media_sistema">
+            <div class="stat-label">Precision del Sistema</div>
+            <div class="stat-value loading">—</div>
+            <div class="stat-sub">Promedio evaluado</div>
+          </div>
+          <div class="stat-card" data-key="reportes_extendidos">
+            <div class="stat-label">Reportes en MongoDB</div>
+            <div class="stat-value loading">—</div>
+            <div class="stat-sub">MongoDB</div>
+          </div>
+        </div>
+
+        <!-- CASAS + ALERTAS -->
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Casas Activas — Poder e Inteligencia</span>
+            </div>
+            <div class="panel-body" id="dashboard-casas">
+              <div class="skeleton-rows"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Alertas Criticas</span>
+              <span class="panel-badge danger">ALTO RIESGO</span>
+            </div>
+            <div class="panel-body" id="dashboard-alertas">
+              <div class="skeleton-rows"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RANKING -->
+        <div class="panel full-width">
+          <div class="panel-header">
+            <span class="panel-title">Ranking de Riesgo Imperial</span>
+          </div>
+          <div class="panel-body" id="dashboard-ranking">
+            <div class="skeleton-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== CASAS ======================== -->
+      <section class="section" id="section-casas">
+        <div class="section-header">
+          <h1 class="section-title">Casas Nobiliarias</h1>
+          <p class="section-desc">Registro de poder politico, tropas, produccion de especia y nivel de desconfianza imperial.</p>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn-primary" id="btn-nueva-casa">Nueva Casa</button>
+        </div>
+
+        <div class="table-container" id="casas-table-container">
+          <div class="skeleton-rows"></div>
+        </div>
+
+        <!-- DETALLE CASA (oculto hasta click) -->
+        <div class="detail-panel" id="casa-detail" style="display:none">
+          <div class="detail-header">
+            <button class="btn-back" id="btn-back-casa">&#8592; Volver</button>
+            <h2 class="detail-title" id="casa-detail-title">—</h2>
+          </div>
+          <div class="detail-tabs">
+            <button class="tab-btn active" data-tab="info">Informacion</button>
+            <button class="tab-btn" data-tab="ejercito">Ejercito</button>
+            <button class="tab-btn" data-tab="produccion">Produccion</button>
+          </div>
+          <div class="tab-content active" id="tab-info"></div>
+          <div class="tab-content" id="tab-ejercito"></div>
+          <div class="tab-content" id="tab-produccion"></div>
+        </div>
+      </section>
+
+      <!-- ======================== PLANETAS ======================== -->
+      <section class="section" id="section-planetas">
+        <div class="section-header">
+          <h1 class="section-title">Control Planetario</h1>
+          <p class="section-desc">Distribucion de control sobre los planetas del Imperio Conocido y su historial de dominacion.</p>
+        </div>
+        <div class="planet-grid" id="planet-grid">
+          <div class="skeleton-rows"></div>
+        </div>
+      </section>
+
+      <!-- ======================== PERSONAJES ======================== -->
+      <section class="section" id="section-personajes">
+        <div class="section-header">
+          <h1 class="section-title">Personajes del Imperio</h1>
+          <p class="section-desc">Registro de individuos de interes para el Sistema de Presciencia. Filtrar por estado, casa o tipo.</p>
+        </div>
+        <div class="filters-bar">
+          <select class="filter-select" id="filter-casa-personaje">
+            <option value="">Todas las casas</option>
+          </select>
+          <select class="filter-select" id="filter-estado-personaje">
+            <option value="">Todos los estados</option>
+            <option value="Vivo">Vivo</option>
+            <option value="Muerto">Muerto</option>
+            <option value="Desaparecido">Desaparecido</option>
+          </select>
+        </div>
+        <div class="table-container" id="personajes-table-container">
+          <div class="skeleton-rows"></div>
+        </div>
+      </section>
+
+      <!-- ======================== REPORTES ======================== -->
+      <section class="section" id="section-reportes">
+        <div class="section-header">
+          <h1 class="section-title">Reportes de Inteligencia</h1>
+          <p class="section-desc">Reportes estructurados en PostgreSQL con datos extendidos en MongoDB. Doble fuente de informacion.</p>
+        </div>
+        <div class="table-container" id="reportes-table-container">
+          <div class="skeleton-rows"></div>
+        </div>
+        <div class="detail-panel" id="reporte-detail" style="display:none">
+          <div class="detail-header">
+            <button class="btn-back" id="btn-back-reporte">&#8592; Volver</button>
+            <h2 class="detail-title">Reporte Completo</h2>
+          </div>
+          <div id="reporte-detail-body"></div>
+        </div>
+      </section>
+
+      <!-- ======================== PREDICCIONES ======================== -->
+      <section class="section" id="section-predicciones">
+        <div class="section-header">
+          <h1 class="section-title">Predicciones del Sistema</h1>
+          <p class="section-desc">Proyecciones generadas por triggers y procedimientos almacenados. Evaluacion mediante fn_calcular_precision().</p>
+        </div>
+
+        <div id="predicciones-resumen" class="stats-grid small" style="margin-bottom:2rem"></div>
+
+        <div class="filters-bar">
+          <select class="filter-select" id="filter-pred-cumplida">
+            <option value="">Todas</option>
+            <option value="false">Pendientes</option>
+            <option value="true">Cumplidas</option>
+          </select>
+          <select class="filter-select" id="filter-pred-riesgo">
+            <option value="">Cualquier riesgo</option>
+            <option value="7">Riesgo >= 7</option>
+            <option value="9">Riesgo >= 9 (Critico)</option>
+          </select>
+          <button class="btn-secondary" id="btn-apply-pred-filter">Filtrar</button>
+        </div>
+
+        <div class="table-container" id="predicciones-table-container">
+          <div class="skeleton-rows"></div>
+        </div>
+
+        <!-- EVALUAR PREDICCION MODAL -->
+        <div class="modal-overlay" id="modal-evaluar" style="display:none">
+          <div class="modal">
+            <div class="modal-header">
+              <h3>Evaluar Prediccion</h3>
+              <button class="modal-close" id="modal-close-evaluar">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+              <p class="modal-info" id="eval-pred-info">—</p>
+              <div class="form-group">
+                <label class="form-label">ID del Evento Confirmador</label>
+                <input type="number" class="form-input" id="eval-evento-id" placeholder="1 — 5" min="1"/>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn-primary" id="btn-confirmar-evaluar">Ejecutar fn_calcular_precision()</button>
+            </div>
+            <div id="eval-result" class="eval-result" style="display:none"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== ACCIONES ======================== -->
+      <section class="section" id="section-acciones">
+        <div class="section-header">
+          <h1 class="section-title">Registrar Accion de Personaje</h1>
+          <p class="section-desc">Ejecuta sp_registrar_accion_personaje(). El SP aplica efectos segun el tipo: Mentat, Bene Gesserit, Sardaukar o Fremen.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Parametros del Stored Procedure</span></div>
+            <div class="panel-body">
+              <div class="sp-form" id="sp-accion-form">
+                <div class="form-group">
+                  <label class="form-label">Personaje</label>
+                  <select class="form-input" id="sp-personaje-select">
+                    <option value="">Seleccionar personaje...</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Descripcion de la Accion</label>
+                  <textarea class="form-input" id="sp-descripcion" rows="3" placeholder="Descripcion detallada de la accion diplomatica o militar..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nivel de Confianza (1-10)</label>
+                  <input type="number" class="form-input" id="sp-confianza" min="1" max="10" value="7"/>
+                </div>
+                <button class="btn-primary full-width" id="btn-ejecutar-accion">EJECUTAR STORED PROCEDURE</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Resultado</span><span class="panel-badge" id="sp-status-badge">EN ESPERA</span></div>
+            <div class="panel-body">
+              <div id="sp-accion-result" class="sp-result-empty">
+                <p>Ejecuta el stored procedure para ver los efectos aplicados sobre el poder politico y nivel de desconfianza de la Casa.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel full-width" style="margin-top:1.5rem">
+          <div class="panel-header"><span class="panel-title">Logica del SP — sp_registrar_accion_personaje</span></div>
+          <div class="panel-body">
+            <div class="sp-logic-grid">
+              <div class="sp-logic-item"><div class="sp-type">Mentat</div><div class="sp-effect">+5 poder politico a su Casa</div></div>
+              <div class="sp-logic-item"><div class="sp-type">Bene Gesserit</div><div class="sp-effect">+10 poder politico a su Casa</div></div>
+              <div class="sp-logic-item"><div class="sp-type">Sardaukar</div><div class="sp-effect">INSERT ejercito x1.30 &rarr; dispara trg_militarizacion</div></div>
+              <div class="sp-logic-item"><div class="sp-type">Fremen</div><div class="sp-effect">+10 desconfianza al enemigo principal</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== TRANSFERIR ======================== -->
+      <section class="section" id="section-transferir">
+        <div class="section-header">
+          <h1 class="section-title">Transferir Control Planetario</h1>
+          <p class="section-desc">Ejecuta sp_transferir_control_planeta(). Transaccion ACID: cierra control actual, abre nuevo, ajusta poder politico de ambas casas.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Parametros del Stored Procedure</span></div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label class="form-label">Planeta a Transferir</label>
+                <select class="form-input" id="tr-planeta-select">
+                  <option value="">Seleccionar planeta...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Casa de Origen (cede control)</label>
+                <select class="form-input" id="tr-origen-select">
+                  <option value="">Seleccionar casa...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Casa de Destino (recibe control)</label>
+                <select class="form-input" id="tr-destino-select">
+                  <option value="">Seleccionar casa...</option>
+                </select>
+              </div>
+              <button class="btn-primary full-width" id="btn-ejecutar-transferir">EJECUTAR TRANSACCION ACID</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Resultado ACID</span></div>
+            <div class="panel-body">
+              <div id="tr-result" class="sp-result-empty">
+                <p>El stored procedure ejecuta 4 operaciones en una sola transaccion. Si alguna falla, todo se revierte.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== EJERCITO ======================== -->
+      <section class="section" id="section-ejercito">
+        <div class="section-header">
+          <h1 class="section-title">Ejercito y Produccion</h1>
+          <p class="section-desc">Registra snapshots de ejercito (dispara trg_militarizacion) y produccion de recursos (dispara trg_acumulacion_especia si aplica).</p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Agregar Snapshot de Ejercito</span><span class="panel-badge warning">Trigger: trg_militarizacion</span></div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label class="form-label">Casa</label>
+                <select class="form-input" id="ej-casa-select">
+                  <option value="">Seleccionar casa...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cantidad de Tropas</label>
+                <input type="number" class="form-input" id="ej-cantidad" placeholder="30000" min="1"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nota (opcional)</label>
+                <input type="text" class="form-input" id="ej-nota" placeholder="Descripcion del snapshot..."/>
+              </div>
+              <button class="btn-primary full-width" id="btn-agregar-ejercito">REGISTRAR SNAPSHOT</button>
+              <div id="ej-result" class="sp-result-empty" style="margin-top:1rem"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Registrar Produccion de Recurso</span><span class="panel-badge warning">Trigger: trg_acumulacion_especia</span></div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label class="form-label">Casa</label>
+                <select class="form-input" id="prod-casa-select">
+                  <option value="">Seleccionar casa...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Recurso</label>
+                <select class="form-input" id="prod-recurso-select">
+                  <option value="">Seleccionar recurso...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cantidad</label>
+                <input type="number" class="form-input" id="prod-cantidad" placeholder="500.00" step="0.01" min="0.01"/>
+              </div>
+              <button class="btn-primary full-width" id="btn-agregar-produccion">REGISTRAR PRODUCCION</button>
+              <div id="prod-result" class="sp-result-empty" style="margin-top:1rem"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /sections-container -->
+  </main>
+
+  <!-- MODAL NUEVA CASA -->
+  <div class="modal-overlay" id="modal-nueva-casa" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Registrar Nueva Casa</h3>
+        <button class="modal-close" id="modal-close-casa">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Nombre de la Casa</label>
+          <input type="text" class="form-input" id="nueva-casa-nombre" placeholder="Casa Vernius"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Poder Politico (0-100)</label>
+          <input type="number" class="form-input" id="nueva-casa-poder" min="0" max="100" value="50"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descripcion</label>
+          <textarea class="form-input" id="nueva-casa-desc" rows="3" placeholder="Historia y caracteristicas de la Casa..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-cancel-casa">Cancelar</button>
+        <button class="btn-primary" id="modal-confirm-casa">Registrar Casa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
